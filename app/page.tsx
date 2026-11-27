@@ -169,6 +169,10 @@ export default function Home() {
     (q, i) => answers[`${mid}-${i}`] === q.answer,
   ).length;
   const quizPassed = quizScore / m.questions.length >= 0.8;
+  useEffect(() => {
+    if (document.getElementById("sn-native-script")) return;
+    const script = document.createElement("script"); script.id = "sn-native-script"; script.src = "./learning-evidence.js"; document.body.append(script);
+  }, []);
   return (
     <div className="app digital-course">
       <header>
@@ -201,7 +205,7 @@ export default function Home() {
           >
             {lang === "es" ? "VOLVER AL HUB" : "RETURN TO HUB"}
           </a>
-          <div className="header-progress">
+          <div className="header-progress" data-sn-pilot-complete={bilingualModules.every(module => done.includes(module.id))}>
             <small>
               {lang === "es" ? "PROGRESO" : "PROGRESS"}{" "}
               {Math.round((done.length / bilingualModules.length) * 100)}%
